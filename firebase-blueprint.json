@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated Google/Gmail user profile synced for Lunar",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name from Google/Gmail or custom Lunar profile (1..60 chars)"
+        },
+        "handle": {
+          "type": "string",
+          "description": "User @handle displayed in Lunar profile (1..40 chars)"
+        },
+        "email": {
+          "type": "string",
+          "description": "Verified Google/Gmail email address (0..120 chars)"
+        },
+        "bio": {
+          "type": "string",
+          "description": "Optional user bio (0..240 chars)"
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional Google account avatar URL (0..500 chars)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp written via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp written via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "handle",
+        "email",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserAccount"
+      },
+      "description": "Owner-isolated Google & Gmail user account profiles"
+    }
+  }
+}

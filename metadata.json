@@ -1,0 +1,6 @@
+{
+  "name": "Lunar-The Next Gen AI",
+  "description": "Futuristic warm-obsidian and glowing orange-moon AI assistant with fast streaming chat, live voice mode, screen sharing, and phone controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
